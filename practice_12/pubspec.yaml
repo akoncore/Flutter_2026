@@ -1,0 +1,30 @@
+name: users_app
+description: Practice 12 - Survive a Restart (users app from Practice 11 + persistence).
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.5.0
+
+# Lower bounds are safe minimums. Run the one command from Level 1 to refresh them:
+#   flutter pub add shared_preferences flutter_secure_storage path_provider \
+#       image_picker permission_handler url_launcher
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.2.0
+  provider: ^6.1.2
+  shared_preferences: ^2.3.3
+  flutter_secure_storage: ^9.2.4
+  path_provider: ^2.1.5
+  image_picker: ^1.1.2
+  permission_handler: ^11.3.1
+  url_launcher: ^6.3.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true

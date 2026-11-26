@@ -1,0 +1,53 @@
+import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+/// Settings live in shared_preferences. The initial values are read in
+/// main() before runApp and arrive through the constructor, so the very
+/// first frame already has the right theme.
+class SettingsModel extends ChangeNotifier {
+  SettingsModel(
+    this._prefs, {
+    required bool dark,
+    required String? city,
+    required String? avatarPath,
+  })  : _dark = dark,
+        _city = city,
+        _avatarPath = avatarPath;
+
+  final SharedPreferencesAsync _prefs;
+
+  bool _dark;
+  String? _city;
+  String? _avatarPath;
+
+  bool get dark => _dark;
+  String? get city => _city;
+  String? get avatarPath => _avatarPath;
+
+  // notifyListeners() FIRST: the screen must not wait for the disk.
+  Future<void> setDark(bool v) async {
+    _dark = v;
+    notifyListeners();
+    await _prefs.setBool('darkMode', v);
+  }
+
+  Future<void> setCity(String? c) async {
+    _city = c;
+    notifyListeners();
+    if (c == null) {
+      await _prefs.remove('cityFilter');
+    } else {
+      await _prefs.setString('cityFilter', c);
+    }
+  }
+
+  Future<void> setAvatarPath(String? p) async {
+    _avatarPath = p;
+    notifyListeners();
+    if (p == null) {
+      await _prefs.remove('avatarPath');
+    } else {
+      await _prefs.setString('avatarPath', p);
+    }
+  }
+}

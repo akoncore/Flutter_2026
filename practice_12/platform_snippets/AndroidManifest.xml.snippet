@@ -1,0 +1,26 @@
+<!-- android/app/src/main/AndroidManifest.xml -->
+<!-- 1) Inside <manifest>, ABOVE <application>: -->
+<uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.CAMERA" />
+<uses-feature android:name="android.hardware.camera" android:required="false" />
+
+<!-- 2) Inside <manifest>, next to the existing <queries> (or add it if missing).
+        Android 11+ package visibility for launchUrl: https, mailto, tel. -->
+<queries>
+    <intent>
+        <action android:name="android.intent.action.VIEW" />
+        <data android:scheme="https" />
+    </intent>
+    <intent>
+        <action android:name="android.intent.action.SENDTO" />
+        <data android:scheme="mailto" />
+    </intent>
+    <intent>
+        <action android:name="android.intent.action.VIEW" />
+        <data android:scheme="tel" />
+    </intent>
+    <!-- keep the PROCESS_TEXT intent Flutter generated, if it is there -->
+</queries>
+
+<!-- 3) android/app/build.gradle(.kts): flutter_secure_storage needs minSdk 23 -->
+<!--    minSdk = 23   (or minSdkVersion 23) -->

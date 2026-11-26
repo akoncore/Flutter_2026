@@ -1,0 +1,15 @@
+<!-- ios/Runner/Info.plist  (inside the top-level <dict>) -->
+<!-- Without NSCameraUsageDescription iOS kills the app the moment the camera is touched. -->
+<key>NSCameraUsageDescription</key>
+<string>Your camera is used only to take your profile photo.</string>
+<key>NSPhotoLibraryUsageDescription</key>
+<string>Your photo library is used only to choose your profile photo.</string>
+
+<!-- ios/Podfile: permission_handler compiles a permission in ONLY if its macro is 1.
+     Inside post_install -> installer.pods_project.targets.each ... -> build_configurations.each: -->
+<!--
+  config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] ||= [
+    '$(inherited)',
+    'PERMISSION_CAMERA=1',
+  ]
+-->
