@@ -10,19 +10,23 @@ class SettingsModel extends ChangeNotifier {
     required bool dark,
     required String? city,
     required String? avatarPath,
+    String? devHost,
   })  : _dark = dark,
         _city = city,
-        _avatarPath = avatarPath;
+        _avatarPath = avatarPath,
+        _devHost = devHost;
 
   final SharedPreferencesAsync _prefs;
 
   bool _dark;
   String? _city;
   String? _avatarPath;
+  String? _devHost;
 
   bool get dark => _dark;
   String? get city => _city;
   String? get avatarPath => _avatarPath;
+  String? get devHost => _devHost;
 
   // notifyListeners() FIRST: the screen must not wait for the disk.
   Future<void> setDark(bool v) async {
@@ -48,6 +52,16 @@ class SettingsModel extends ChangeNotifier {
       await _prefs.remove('avatarPath');
     } else {
       await _prefs.setString('avatarPath', p);
+    }
+  }
+
+  Future<void> setDevHost(String? host) async {
+    _devHost = host;
+    notifyListeners();
+    if (host == null) {
+      await _prefs.remove('devApiHost');
+    } else {
+      await _prefs.setString('devApiHost', host);
     }
   }
 }

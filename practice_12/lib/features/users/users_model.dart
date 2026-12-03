@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import '../../core/api/api_exception.dart';
 import 'user.dart';
 import 'user_repository.dart';
 
@@ -11,12 +12,12 @@ class UsersModel extends ChangeNotifier {
   List<User> _items = const [];
   bool _loading = false;
   bool _fromCache = false;
-  Object? _error;
+  ApiException? _error;
 
   List<User> get items => _items;
   bool get loading => _loading;
   bool get fromCache => _fromCache;
-  Object? get error => _error;
+  ApiException? get error => _error;
 
   List<String> get cities =>
       ({for (final u in _items) u.city}.toList()..sort());
@@ -32,7 +33,7 @@ class UsersModel extends ChangeNotifier {
       final r = await _repo.getAll();
       _items = r.items;
       _fromCache = r.fromCache;
-    } on Object catch (e) {
+    } on ApiException catch (e) {
       _error = e;
     } finally {
       _loading = false;

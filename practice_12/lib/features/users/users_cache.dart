@@ -29,6 +29,8 @@ class UsersCache {
       ];
     } on FormatException {
       return null;
+    } on TypeError {
+      return null; // written by an older version of the model
     }
   }
 }

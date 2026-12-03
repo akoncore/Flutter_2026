@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-import '../../core/exceptions.dart';
+import '../../core/api/api_exception.dart';
 import '../../core/storage/secure_store.dart';
 
 class AuthModel extends ChangeNotifier {

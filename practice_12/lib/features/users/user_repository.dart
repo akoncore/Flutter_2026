@@ -1,32 +1,8 @@
-import '../../core/api_client.dart';
-import '../../core/exceptions.dart';
 import 'user.dart';
-import 'users_cache.dart';
+import 'users_result.dart';
 
-typedef UsersResult = ({List<User> items, bool fromCache});
-
-class UserRepository {
-  UserRepository(this._api, this._cache);
-
-  final ApiClient _api;
-  final UsersCache _cache;
-
-  Future<List<User>> _fetch() async {
-    final raw = await _api.getList('/users');
-    return [for (final e in raw) User.fromApi(e as Map<String, dynamic>)];
-  }
-
-  /// Fresh data when the network works (and remember it), the last saved
-  /// list when it does not, and the original error when there is nothing.
-  Future<UsersResult> getAll() async {
-    try {
-      final fresh = await _fetch();
-      await _cache.save(fresh);
-      return (items: fresh, fromCache: false);
-    } on NoConnectionException {
-      final saved = await _cache.load();
-      if (saved == null) rethrow;
-      return (items: saved, fromCache: true);
-    }
-  }
+abstract interface class UserRepository {
+  Future<UsersResult> getAll();
+  Future<User> getById(int id);
+  Future<User> create(User draft);
 }

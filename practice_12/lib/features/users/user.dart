@@ -1,3 +1,5 @@
+import 'address.dart';
+
 class User {
   const User({
     required this.id,
@@ -5,51 +7,40 @@ class User {
     required this.email,
     required this.phone,
     required this.website,
-    required this.city,
+    required this.address,
   });
+
+  /// The jsonplaceholder shape; the cache stores the same shape.
+  factory User.fromJson(Map<String, dynamic> j) => User(
+    id: j['id'] as int,
+    name: j['name'] as String,
+    email: j['email'] as String,
+    phone: j['phone'] as String? ?? '',
+    website: j['website'] as String? ?? '',
+    address: Address.fromJson(j['address'] as Map<String, dynamic>),
+  );
 
   final int id;
   final String name;
   final String email;
   final String phone;
   final String website;
-  final String city;
+  final Address address;
 
-  /// jsonplaceholder shape (city is nested in address).
-  factory User.fromApi(Map<String, dynamic> j) => User(
-        id: j['id'] as int,
-        name: j['name'] as String? ?? '',
-        email: j['email'] as String? ?? '',
-        phone: j['phone'] as String? ?? '',
-        website: j['website'] as String? ?? '',
-        city: (j['address'] as Map<String, dynamic>?)?['city'] as String? ?? '',
-      );
-
-  /// Our own flat shape, written by [toJson] and read back from the cache.
-  factory User.fromJson(Map<String, dynamic> j) => User(
-        id: j['id'] as int,
-        name: j['name'] as String? ?? '',
-        email: j['email'] as String? ?? '',
-        phone: j['phone'] as String? ?? '',
-        website: j['website'] as String? ?? '',
-        city: j['city'] as String? ?? '',
-      );
+  String get city => address.city;
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'name': name,
-        'email': email,
-        'phone': phone,
-        'website': website,
-        'city': city,
-      };
+    'id': id,
+    'name': name,
+    'email': email,
+    'phone': phone,
+    'website': website,
+    'address': address.toJson(),
+  };
 
-  /// Digits (and a leading +) only: '1-770-736-8031 x56442' -> '17707368031'
-  /// The extension is cut at 'x'.
-  String get phoneDigits {
-    final main = phone.split('x').first;
-    return main.replaceAll(RegExp(r'[^0-9+]'), '');
-  }
+  /// Digits (and a leading +) only; the extension is cut at 'x'.
+  String get phoneDigits =>
+      phone.split('x').first.replaceAll(RegExp(r'[^0-9+]'), '');
 
   String get initial => name.isEmpty ? '?' : name[0].toUpperCase();
 }

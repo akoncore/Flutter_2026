@@ -1,9 +1,12 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../about/about_screen.dart';
 import '../auth/auth_model.dart';
-import '../users/users_model.dart';
 import 'settings_model.dart';
+import 'widgets/city_filter_field.dart';
+import 'widgets/developer_host_tile.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -11,9 +14,6 @@ class SettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final settings = context.watch<SettingsModel>();
-    final cities = context.watch<UsersModel>().cities;
-    // A saved city that is not in the loaded list must not crash the dropdown.
-    final selected = cities.contains(settings.city) ? settings.city : null;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Settings')),
@@ -24,23 +24,13 @@ class SettingsScreen extends StatelessWidget {
             value: settings.dark,
             onChanged: (v) => settings.setDark(v),
           ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            child: DropdownButtonFormField<String?>(
-              initialValue: selected,
-              decoration: const InputDecoration(
-                labelText: 'City filter',
-                border: OutlineInputBorder(),
-              ),
-              items: [
-                const DropdownMenuItem<String?>(
-                  value: null,
-                  child: Text('All cities'),
-                ),
-                for (final c in cities)
-                  DropdownMenuItem<String?>(value: c, child: Text(c)),
-              ],
-              onChanged: (c) => settings.setCity(c),
+          const CityFilterField(),
+          if (kDebugMode) const DeveloperHostTile(),
+          ListTile(
+            leading: const Icon(Icons.info_outline),
+            title: const Text('About'),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const AboutScreen()),
             ),
           ),
           const Divider(),

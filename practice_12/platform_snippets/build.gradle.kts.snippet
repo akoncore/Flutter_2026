@@ -1,0 +1,36 @@
+// android/app/build.gradle.kts: merge into the generated file.
+
+// 1) At the very top, with the other imports:
+import java.util.Properties
+import java.io.FileInputStream
+
+// 2) After the plugins { } block:
+val keystoreProperties = Properties()
+val keystorePropertiesFile = rootProject.file("key.properties")
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(FileInputStream(keystorePropertiesFile))
+}
+
+// 3) Inside android { }:
+//    namespace = "kz.akoncore.users"
+//    defaultConfig {
+//        applicationId = "kz.akoncore.users"
+//        minSdk = flutter.minSdkVersion      // if the build asks for 23, write 23
+//        targetSdk = flutter.targetSdkVersion
+//        versionCode = flutter.versionCode
+//        versionName = flutter.versionName
+//    }
+    signingConfigs {
+        create("release") {
+            keyAlias = keystoreProperties["keyAlias"] as String?
+            keyPassword = keystoreProperties["keyPassword"] as String?
+            storeFile = keystoreProperties["storeFile"]?.let { file(it as String) }
+            storePassword = keystoreProperties["storePassword"] as String?
+        }
+    }
+    buildTypes {
+        release {
+            signingConfig = signingConfigs.getByName("release") // not "debug"
+            isMinifyEnabled = true
+        }
+    }

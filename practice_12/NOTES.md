@@ -42,3 +42,51 @@ Two platform surprises:
 
 ## One sentence for the defence
 Three places to keep things: `shared_preferences` for settings, secure storage for anything that lets someone be you, a file in Documents for data — and Temporary is temporary. Handle the No: the feature keeps working without the photo.
+
+# Practice 13 — NOTES
+
+## Why the old model could not be tested
+When `UsersModel` builds its own repository, the first line I cannot write is the arrange step: there is no way to hand it a repository that fails.
+
+## Widget instead of a `_buildX()` method
+A widget can be `const` and has its own rebuild scope.
+It also shows by name in DevTools and can be pumped alone in a test.
+
+## Planted `lat` bug
+Plan: set `"lat": -37.3159` (a number) in the JSON, run, and paste the real trace here.
+
+```
+(paste the full trace from your machine)
+```
+
+- Message:
+- My first frame (`Geo.fromJson`, file:line:column):
+- Path down to `UsersModel.load` and `<asynchronous suspension>`:
+- Field and user:
+
+`#0` is the right place to throw, because the bad value is first read there, and the wrong place to fix, because the repository owns the contract with the server: it maps the throw to `BadResponseException`.
+
+## Differences from the handout
+- The users screen has no filter row (the city filter lives in Settings), so I extracted the app bar, body, banner, empty view, error view and tile.
+- `api_exception.dart` holds the whole hierarchy: Dart requires subclasses of a sealed class to be in the same library.
+- `tool/check_layers.sh` skips `main.dart`, which creates the `http.Client`.
+- `FakeUserRepository` lives in `lib/` for demo mode and is re-exported from `test/fakes/`.
+
+# Practice 14 — NOTES
+
+## Version `1.0.1+2`
+`1.0.1` is the version name that people read. `2` is the build number the store reads; it must go up on every upload.
+
+## Signing key
+- Backup location (never the password): (fill in)
+- If the key and applicationId were committed, a classmate could sign an APK that Android accepts as an update to my app. With Play App Signing, Google holds the app signing key and a leaked upload key can be reset.
+- Scrubbing history: `git filter-repo --invert-paths --path android/key.properties --path upload-keystore.jks`, then `git push --force --all`. A leaked key must still be replaced.
+- `keytool -printcert` output: (paste)
+
+## Developer host switch
+`fromEnvironment` is fixed when the app is compiled, so it cannot change at run time. The switch must not appear in release, because a user could point the app, and its token, at another server.
+
+## Release (fill in after building)
+- Release arm64 APK size / debug APK size:
+- A crash log from an obfuscated build shows addresses instead of file names. To restore them:
+  `flutter symbolize -i crash.txt -d releases/1.0.1+2/symbols/app.android-arm64.symbols`
