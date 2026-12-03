@@ -14,7 +14,7 @@ class SettingsModel extends ChangeNotifier {
   })  : _dark = dark,
         _city = city,
         _avatarPath = avatarPath,
-       _devHost = devHost;
+        _devHost = devHost;
 
   final SharedPreferencesAsync _prefs;
 
