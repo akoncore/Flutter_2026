@@ -42,3 +42,32 @@ Two platform surprises:
 
 ## One sentence for the defence
 Three places to keep things: `shared_preferences` for settings, secure storage for anything that lets someone be you, a file in Documents for data — and Temporary is temporary. Handle the No: the feature keeps working without the photo.
+
+# Practice 13 — NOTES
+
+## Why the old model could not be tested
+When `UsersModel` builds its own repository, the first line I cannot write is the arrange step: there is no way to hand it a repository that fails.
+
+## Widget instead of a `_buildX()` method
+A widget can be `const` and has its own rebuild scope.
+It also shows by name in DevTools and can be pumped alone in a test.
+
+## Planted `lat` bug
+Plan: set `"lat": -37.3159` (a number) in the JSON, run, and paste the real trace here.
+
+```
+(paste the full trace from your machine)
+```
+
+- Message:
+- My first frame (`Geo.fromJson`, file:line:column):
+- Path down to `UsersModel.load` and `<asynchronous suspension>`:
+- Field and user:
+
+`#0` is the right place to throw, because the bad value is first read there, and the wrong place to fix, because the repository owns the contract with the server: it maps the throw to `BadResponseException`.
+
+## Differences from the handout
+- The users screen has no filter row (the city filter lives in Settings), so I extracted the app bar, body, banner, empty view, error view and tile.
+- `api_exception.dart` holds the whole hierarchy: Dart requires subclasses of a sealed class to be in the same library.
+- `tool/check_layers.sh` skips `main.dart`, which creates the `http.Client`.
+- `FakeUserRepository` lives in `lib/` for demo mode and is re-exported from `test/fakes/`.
