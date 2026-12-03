@@ -10,6 +10,7 @@ import 'core/api/api_client.dart';
 import 'core/storage/secure_store.dart';
 import 'features/auth/auth_model.dart';
 import 'features/settings/settings_model.dart';
+import 'features/users/http_user_repository.dart';
 import 'features/users/user_repository.dart';
 import 'features/users/users_cache.dart';
 import 'features/users/users_model.dart';
@@ -32,6 +33,9 @@ Future<void> main() async {
     store: store,
   );
 
+  final UserRepository repo = HttpUserRepository(api, UsersCache());
+  // final UserRepository repo = FakeUserRepository();
+
   runApp(
     MultiProvider(
       providers: [
@@ -47,7 +51,7 @@ Future<void> main() async {
         ChangeNotifierProvider(create: (_) => AuthModel(store, token: token)),
         ChangeNotifierProvider(
           create: (_) {
-            final model = UsersModel(UserRepository(api, UsersCache()));
+            final model = UsersModel(repo);
             unawaited(model.load());
             return model;
           },
