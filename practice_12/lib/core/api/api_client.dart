@@ -4,7 +4,7 @@ import 'dart:io';
 
 import 'package:http/http.dart' as http;
 
-import '../exceptions.dart';
+import 'api_exception.dart';
 import '../storage/secure_store.dart';
 
 /// The only place (with main.dart) that knows about package:http.
