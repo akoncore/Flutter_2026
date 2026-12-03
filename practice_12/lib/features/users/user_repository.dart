@@ -13,7 +13,7 @@ class UserRepository {
 
   Future<List<User>> _fetch() async {
     final raw = await _api.get('/users') as List<dynamic>;
-    return [for (final e in raw) User.fromApi(e as Map<String, dynamic>)];
+    return [for (final e in raw) User.fromJson(e as Map<String, dynamic>)];
   }
 
   /// Fresh data when the network works (and remember it), the last saved
