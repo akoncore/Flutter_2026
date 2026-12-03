@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../core/api/api_exception.dart';
 import 'auth_model.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -30,7 +31,7 @@ class _LoginScreenState extends State<LoginScreen> {
     setState(() => _busy = true);
     try {
       await auth.login(_email.text.trim(), _password.text);
-    } on Exception catch (e) {
+    } on ApiException catch (e) {
       messenger.showSnackBar(SnackBar(content: Text('$e')));
     }
     if (!mounted) return;

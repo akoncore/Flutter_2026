@@ -12,7 +12,7 @@ class UserRepository {
   final UsersCache _cache;
 
   Future<List<User>> _fetch() async {
-    final raw = await _api.getList('/users');
+    final raw = await _api.get('/users') as List<dynamic>;
     return [for (final e in raw) User.fromApi(e as Map<String, dynamic>)];
   }
 

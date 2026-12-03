@@ -26,7 +26,11 @@ Future<void> main() async {
   final store = SecureStore();
   final token = await store.readToken(); // String?
 
-  final api = ApiClient(http.Client(), store);
+  final api = ApiClient(
+    http.Client(),
+    host: 'jsonplaceholder.typicode.com',
+    store: store,
+  );
 
   runApp(
     MultiProvider(
