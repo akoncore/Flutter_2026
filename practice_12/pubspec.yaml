@@ -1,10 +1,10 @@
 name: users_app
-description: Practice 12 - Survive a Restart (users app from Practice 11 + persistence).
+description: Users directory with offline cache, secure sign-in and profile photo.
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.1+2
 
 environment:
-  sdk: ^3.5.0
+  sdk: ^3.9.0
 
 # Lower bounds are safe minimums. Run the one command from Level 1 to refresh them:
 #   flutter pub add shared_preferences flutter_secure_storage path_provider \
@@ -20,6 +20,7 @@ dependencies:
   image_picker: ^1.1.2
   permission_handler: ^11.3.1
   url_launcher: ^6.3.1
+  package_info_plus: ^8.0.0
 
 dev_dependencies:
   flutter_test:
