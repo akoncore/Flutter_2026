@@ -1,4 +1,4 @@
-import '../../core/api_client.dart';
+import '../../core/api/api_client.dart';
 import '../../core/exceptions.dart';
 import 'user.dart';
 import 'users_cache.dart';

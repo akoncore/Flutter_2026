@@ -4,8 +4,8 @@ import 'dart:io';
 
 import 'package:http/http.dart' as http;
 
-import 'exceptions.dart';
-import 'storage/secure_store.dart';
+import '../exceptions.dart';
+import '../storage/secure_store.dart';
 
 /// The only place (with main.dart) that knows about package:http.
 /// It adds the Authorization header by itself: the repository never sees
